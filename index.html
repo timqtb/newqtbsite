@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queen Takes Book — Columbia's independent bookstore</title>
+<meta name="description" content="Queen Takes Book is an independent bookstore in Columbia, Maryland. Author events, book clubs, staff picks, and monthly subscriptions. Everyone deserves to see themselves in the pages of a book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#E6DCC7;
+    --cream-card:#EFE8D8;
+    --cream-bar:#DED3B9;
+    --forest:#3B4A34;
+    --forest-deep:#2E3A29;
+    --brick:#A24F3E;
+    --lime:#C3DC55;
+    --ink:#2C3327;
+    --ink-soft:#6B6553;
+    --paper:#F1ECDD;
+    --sage:#C7D2BC;
+    --gold:#C0912F;
+    --line:#D4C9AE;
+    --display:"Libre Baskerville", Georgia, serif;
+    --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --wrap:600px;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.3;margin:0}
+  .serif{font-family:var(--display)}
+  .eyebrow{font-size:11px;letter-spacing:.09em;font-weight:600;text-transform:uppercase}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--forest);color:var(--paper);padding:10px 16px;z-index:100}
+  .skip:focus{left:8px;top:8px}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+
+  /* header */
+  .site-head{position:sticky;top:0;z-index:40;background:var(--cream);border-bottom:0.5px solid var(--line)}
+  .head-inner{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .wordmark{font-family:var(--display);font-size:17px;letter-spacing:.06em;color:var(--forest-deep);text-decoration:none}
+  .wordmark small{font-size:11px}
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:none;border:0;color:var(--forest);cursor:pointer;border-radius:8px}
+  .nav-toggle:hover{background:var(--cream-card)}
+  .nav{display:none;padding:6px 0 14px}
+  .nav.open{display:block}
+  .nav a{display:block;padding:10px 0;text-decoration:none;font-size:15px;color:var(--ink);border-top:0.5px solid var(--line)}
+  .nav a:hover{color:var(--brick)}
+
+  /* hero */
+  .hero-img{height:190px;background:#CFC1A1;display:flex;align-items:center;justify-content:center;color:#8A7E62;font-size:12px;text-align:center}
+  .hero-panel{background:var(--forest)}
+  .hero-panel .wrap{padding-top:26px;padding-bottom:30px}
+  .queen{width:28px;height:28px;fill:var(--lime)}
+  .hero-h1{font-size:24px;color:var(--paper);margin-top:10px}
+  .hero-sub{font-size:14px;color:var(--sage);margin:12px 0 18px}
+  .signup{display:flex;gap:8px;flex-wrap:wrap}
+  .signup input{flex:1 1 180px;min-width:0;height:44px;border:0;border-radius:8px;padding:0 14px;font-size:15px;font-family:var(--sans);background:var(--cream-card);color:var(--ink)}
+  .signup input::placeholder{color:#9A8F72}
+  .btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:8px;font-size:15px;font-weight:600;font-family:var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap}
+  .btn-brick{background:var(--brick);color:var(--paper)}
+  .btn-brick:hover{background:#8f4436}
+  .btn-lime{background:var(--lime);color:var(--forest-deep)}
+  .btn-lime:hover{background:#b4d143}
+
+  /* trust bar */
+  .trust{background:var(--cream-bar)}
+  .trust .wrap{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;text-align:center;flex-wrap:wrap}
+  .stars{color:var(--gold);font-size:15px;letter-spacing:2px}
+  .trust a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+  .trust a:hover{color:var(--brick)}
+
+  /* generic section */
+  section{padding:26px 0}
+  .sec-title{font-size:20px;color:var(--forest-deep);margin-bottom:14px}
+  .link-more{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:var(--brick);text-decoration:none}
+  .link-more:hover{text-decoration:underline}
+  .ico{width:16px;height:16px;flex:0 0 auto}
+
+  /* this week */
+  .eyebrow-brick{color:var(--brick);display:flex;align-items:center;gap:6px}
+  .event-card{margin-top:12px;background:var(--cream-card);border:0.5px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .event-img{height:150px;background:#D8CBAF;display:flex;align-items:center;justify-content:center;color:#9A8F72;font-size:12px}
+  .event-body{padding:16px 18px}
+  .event-date{font-size:11px;font-weight:600;color:var(--brick);letter-spacing:.04em}
+  .event-title{font-size:18px;color:var(--forest-deep);margin:5px 0}
+  .event-desc{font-size:14px;color:var(--ink-soft);margin:0 0 12px}
+  .also-label{margin:20px 0 4px;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--ink-soft);text-transform:uppercase}
+  .also-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:0.5px solid var(--line);text-decoration:none}
+  .also-row .ico{width:22px;height:22px}
+  .also-main{flex:1}
+  .also-main strong{display:block;font-size:15px;font-weight:600;color:var(--forest-deep)}
+  .also-main span{font-size:13px;color:var(--ink-soft)}
+  .also-foot{border-top:0.5px solid var(--line);padding-top:14px;margin-top:2px}
+
+  /* picks */
+  .picks-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .picks-avatar{width:44px;height:44px;border-radius:50%;background:#C98A5E;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#5E3A22;font-size:10px}
+  .picks-head h2{font-size:18px;color:var(--forest-deep)}
+  .picks-head p{margin:2px 0 0;font-size:12px;color:var(--ink-soft)}
+  .picks-strip{display:flex;gap:14px;overflow-x:auto;padding:14px 20px 6px;margin:0 -20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .pick{flex:0 0 auto;width:104px;scroll-snap-align:start;text-decoration:none}
+  .pick .cover{height:150px;border-radius:6px}
+  .pick p{margin:8px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.35}
+
+  /* testimonial */
+  .quote{background:var(--cream-card);border-left:3px solid var(--gold);padding:18px 20px;margin:0 -20px}
+  .quote blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:16px;line-height:1.5;color:var(--forest)}
+  .quote cite{display:block;margin-top:10px;font-style:normal;font-size:12px;color:var(--ink-soft)}
+
+  /* become a regular */
+  .regular-grid{display:grid;gap:14px;margin-top:14px}
+  .rcard{border-radius:14px;padding:18px}
+  .rcard .rc-head{display:flex;align-items:center;gap:8px}
+  .rcard h3{font-size:17px}
+  .rcard p{font-size:13px;line-height:1.6;margin:10px 0 14px}
+  .rcard.club{background:var(--forest-deep)}
+  .rcard.club h3{color:var(--paper)}
+  .rcard.club .accent{color:var(--lime);font-style:italic}
+  .rcard.club p{color:var(--sage)}
+  .rcard.sub{background:var(--cream-card);border:0.5px solid var(--line)}
+  .rcard.sub h3{color:var(--forest-deep)}
+  .rcard.sub p{color:var(--ink-soft)}
+
+  /* visit */
+  .visit-img{height:170px;background:#CFC1A1;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#8A7E62;font-size:12px;margin:12px 0 16px}
+  .visit-row{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#4A4636;margin-top:10px}
+  .visit-row .ico{width:18px;height:18px;color:var(--brick);margin-top:2px}
+
+  /* footer */
+  .site-foot{background:var(--forest-deep);color:var(--sage);margin-top:10px}
+  .site-foot .wrap{padding:24px 20px}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:14px 20px;margin:14px 0}
+  .foot-nav a{color:var(--sage);text-decoration:none;font-size:14px}
+  .foot-nav a:hover{color:var(--paper)}
+  .foot-meta{display:flex;justify-content:space-between;align-items:center;border-top:0.5px solid rgba(199,210,188,.25);padding-top:14px;font-size:12px}
+
+  @media (min-width:640px){
+    .hero-img{height:260px}
+    .hero-h1{font-size:28px}
+    .regular-grid{grid-template-columns:1fr 1fr}
+    section{padding:34px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="wordmark" href="/">QUEEN <small>TAKES</small> BOOK</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" id="navBtn">
+      <svg class="ico" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <nav class="nav wrap" id="site-nav" aria-label="Primary">
+    <!-- Point Shop at your IndieCommerce subdomain once ABA binds it -->
+    <a href="https://books.queentakesbook.com">Shop books</a>
+    <a href="/events">Events</a>
+    <a href="/subscriptions">Book subscriptions</a>
+    <a href="/community">Community</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <!-- Replace .hero-img with: <img src="/img/store-interior.jpg" alt="Inside Queen Takes Book, a reader browsing the shelves"> -->
+  <div class="hero-img" role="img" aria-label="Photo of the store interior with a customer browsing">store interior · someone browsing</div>
+  <div class="hero-panel">
+    <div class="wrap">
+      <svg class="queen" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM4 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm16 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM6.2 10.4 8 16h8l1.8-5.6-3 2.2L12 8l-2.8 4.6-3-2.2zM7 17.5h10a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-1.5a1 1 0 0 1 1-1z"/></svg>
+      <h1 class="hero-h1">Everyone deserves to see themselves in the pages of a book.</h1>
+      <p class="hero-sub">Columbia's independent bookstore. Get Tim's reviews and first dibs on every event, straight to your inbox.</p>
+      <!-- Wire this form to your newsletter provider (Mailchimp/Buttondown embed, Formspree, or a Cloudflare Pages Function). Static hosting can't send mail on its own. -->
+      <form class="signup" action="#" method="post">
+        <label for="email" class="skip">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn btn-brick" type="submit">Join</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust">
+    <div class="wrap">
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <!-- Link to your live Google Business listing -->
+      <a href="#reviews">4.9 · 100+ Google reviews</a>
+    </div>
+  </div>
+
+  <!-- THIS WEEK -->
+  <section aria-labelledby="week-h">
+    <div class="wrap">
+      <p class="eyebrow eyebrow-brick" id="week-h">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        This week at the shop
+      </p>
+
+      <article class="event-card">
+        <!-- Replace with: <img src="/img/lina-patton.jpg" alt="Author Lina Patton"> -->
+        <div class="event-img" role="img" aria-label="Photo of author Lina Patton">author photo</div>
+        <div class="event-body">
+          <p class="event-date">SAT · JUL 27 · 6PM</p>
+          <h2 class="event-title">An evening with Lina Patton</h2>
+          <p class="event-desc"><em>The Lake Club</em> — reading, Q&amp;A, and signing.</p>
+          <a class="link-more" href="/events/lina-patton">Reserve a seat
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <p class="also-label">Also on right now</p>
+
+      <a class="also-row" href="/events/find-waldo">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--brick)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <span class="also-main"><strong>Find Waldo Local</strong><span>All July · hunt around Columbia</span></span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#A28F6C" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="also-row" href="/events/works-in-translation">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2" stroke-linecap="round"><path d="M5 8h9M9 4v4M7 20l4-9 4 9M8.5 17h5"/></svg>
+        <span class="also-main"><strong>Works in Translation club</strong><span>First meet · Tue Aug 5, 7pm</span></span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#A28F6C" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <div class="also-foot">
+        <a class="link-more" href="/events">See all events
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF PICKS -->
+  <section aria-labelledby="picks-h">
+    <div class="wrap">
+      <div class="picks-head">
+        <!-- Replace with a real headshot: <img class="picks-avatar" src="/img/tim.jpg" alt="Tim, bookseller"> -->
+        <span class="picks-avatar" role="img" aria-label="Photo of Tim">photo</span>
+        <div>
+          <h2 id="picks-h">Tim's picks this month</h2>
+          <p>Hand-sold by a human who read them.</p>
+        </div>
+      </div>
+      <!-- These four are placeholders. On the live site, pull covers + links from IndieCommerce. -->
+      <div class="picks-strip">
+        <a class="pick" href="https://books.queentakesbook.com"><span class="cover" style="background:#8FA07B;display:block"></span><p>A novel of small towns</p></a>
+        <a class="pick" href="https://books.queentakesbook.com"><span class="cover" style="background:#C98A5E;display:block"></span><p>Essays on belonging</p></a>
+        <a class="pick" href="https://books.queentakesbook.com"><span class="cover" style="background:#6E7F8C;display:block"></span><p>A quiet mystery</p></a>
+        <a class="pick" href="https://books.queentakesbook.com"><span class="cover" style="background:#A24F3E;display:block"></span><p>Debut poetry</p></a>
+      </div>
+      <a class="link-more" href="https://books.queentakesbook.com">Shop all picks
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section aria-label="What customers say">
+    <div class="wrap">
+      <!-- Swap in a real Google review. Only use genuine customer words. -->
+      <div class="quote">
+        <blockquote>"The kind of bookstore you drive across town for. They always know exactly what I'll love."</blockquote>
+        <cite>— placeholder · real Google review goes here</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- BECOME A REGULAR -->
+  <section aria-labelledby="regular-h">
+    <div class="wrap">
+      <p class="eyebrow" id="regular-h" style="color:var(--brick)">Become a regular</p>
+      <div class="regular-grid">
+        <div class="rcard club">
+          <div class="rc-head">
+            <svg class="ico" style="width:20px;height:20px;color:var(--lime)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <h3>The Book <span class="accent">Club</span></h3>
+          </div>
+          <p>One shared pick a month, a table of readers, and a reason to come in. Your move.</p>
+          <a class="btn btn-lime" href="/community">Join the club
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="rcard sub">
+          <div class="rc-head">
+            <svg class="ico" style="width:20px;height:20px;color:var(--brick)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7S12 3 8.5 3 5 7 12 7zM12 7s0-4 3.5-4S19 7 12 7z"/></svg>
+            <h3>Book subscription</h3>
+          </div>
+          <p>A hand-picked book to your door each month. Treat yourself, or gift a reader you love.</p>
+          <a class="btn btn-brick" href="/subscriptions">Start a subscription
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 class="sec-title" id="visit-h">Come see us</h2>
+      <!-- Replace with: <img src="/img/shelves.jpg" alt="The shelves at Queen Takes Book"> -->
+      <div class="visit-img" role="img" aria-label="Photo of the store shelves">shelves · the space</div>
+      <p class="visit-row">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>6955 Oakland Mills Rd, Suite E<br>Columbia, MD · Snowden Center</span>
+      </p>
+      <p class="visit-row">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Mon–Sat 10–7 · Sun 10–3</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span class="wordmark" style="color:var(--paper)">QUEEN <small>TAKES</small> BOOK</span>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="https://books.queentakesbook.com">Shop books</a>
+      <a href="/events">Events</a>
+      <a href="/subscriptions">Subscriptions</a>
+      <a href="/community">Community</a>
+      <a href="/blog">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="foot-meta">
+      <span>Columbia, Maryland</span>
+      <span>© 2026 Queen Takes Book</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn = document.getElementById('navBtn');
+    var nav = document.getElementById('site-nav');
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+</body>
+</html>
